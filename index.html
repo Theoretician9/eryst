@@ -904,9 +904,11 @@ body.r-today.dir #side>*{flex:none}
 .composer textarea{overflow:hidden}
 .composer textarea::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .conv-h b,.conv-h .muted{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ilist{overflow-x:hidden}
+.inbox>.ilist{overflow-x:hidden}
+.conv-h>div[style*="flex:1"]{min-width:130px}
+.conv-h .parts{min-width:0;overflow:hidden;flex-wrap:nowrap}
 body.r-inbox .fab{display:none!important}
-.line .tm{white-space:nowrap}
+.line .tm{white-space:nowrap;display:inline;padding:0}
 .line .muted.sm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 
 </style>
@@ -1995,7 +1997,7 @@ function renderFab(){const f=$('#fab');if(!f)return;
 function render(){
  renderNav();
  const r=ROUTES.find(x=>x.id===state.route),d=dayDate(0);
- document.body.className='r-'+state.route+' '+(me()==='dir'?'dir':'staff');
+ document.body.className='r-'+state.route+' '+(me()==='dir'?'dir':'staff');if(/dbg/.test(location.search))setTimeout(()=>{const g=e=>e?Math.round(e.getBoundingClientRect().width)+'/'+getComputedStyle(e).display:'-';const sh=$('.shell');$('#sub').textContent='W'+innerWidth+' sh'+g(sh)+' cols['+getComputedStyle(sh).gridTemplateColumns+'] nav'+g($('.nav'))+' main'+g($('main'))+' side'+g($('#side'))+' kids'+[...sh.children].map(c=>c.tagName+':'+getComputedStyle(c).display).join(',')+' body:'+document.body.className},300);
  if(state.route==='today'){$('#title').textContent=me()==='dir'?'Доброе утро':'Доброе утро, '+P(me()).name;$('#sub').textContent=`${WDF[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]} · план собран в 07:30`}
  else{$('#title').textContent=r.id==='assistant'?'Ассистент':r.t;$('#sub').textContent=SUBS[r.id]||''}
  $('#syncT').textContent=now();
