@@ -989,6 +989,16 @@ html,body{width:100%!important;max-width:none!important;margin:0!important}
 @media (max-width:599px){
   .topbar #sub{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
 }
+@media (max-width:599px){
+  body.r-tasks .toolbar>.chips .chipf:nth-child(n+6){display:none}
+  body.r-tasks .toolbar>.btn{display:none}
+  .task-list .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;row-gap:3px;align-items:center}
+  .task-list .row>.check-hit{grid-row:1/3;grid-column:1}
+  .task-list .row>.tx{grid-column:2;grid-row:1;min-width:0}
+  .task-list .row>.due{grid-column:2;grid-row:2;justify-self:start;font-size:12px;white-space:nowrap}
+  .task-list .row>.av{grid-column:3;grid-row:1/3}
+  .task-list .row .t1,.task-list .row .t2{white-space:normal;overflow:visible;text-overflow:clip}
+}
 
 </style>
 </head>
@@ -2083,6 +2093,7 @@ function render(){
  ({today:renderToday,tasks:renderTasks,inbox:renderInbox,calls:renderCalls,assistant:renderAssistant,team:renderTeam,flow:renderFlow,partners:renderPartners})[state.route]();
  $('#side').innerHTML=state.route==='today'&&me()==='dir'?sideHtml()+teamCard():'';
  renderCallbar();renderFab();
+ if(innerWidth<600){const q=$('#quickIn');if(q)q.placeholder='Новая задача'}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const a=b.dataset.x;
  if(a==='logUndo'){const l=agentLog[+b.dataset.arg];l.undone=!l.undone;renderToday();toast(l.undone?'Отменено: «'+l.t+'»':'Вернул как было')}
