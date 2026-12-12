@@ -1997,7 +1997,7 @@ function renderFab(){const f=$('#fab');if(!f)return;
 function render(){
  renderNav();
  const r=ROUTES.find(x=>x.id===state.route),d=dayDate(0);
- document.body.className='r-'+state.route+' '+(me()==='dir'?'dir':'staff');if(/dbg/.test(location.search))setTimeout(()=>{const g=e=>e?Math.round(e.getBoundingClientRect().width)+'/'+getComputedStyle(e).display:'-';const sh=$('.shell');$('#sub').textContent='W'+innerWidth+' sh'+g(sh)+' cols['+getComputedStyle(sh).gridTemplateColumns+'] nav'+g($('.nav'))+' main'+g($('main'))+' side'+g($('#side'))+' kids'+[...sh.children].map(c=>c.tagName+':'+getComputedStyle(c).display).join(',')+' body:'+document.body.className},300);
+ document.body.className='r-'+state.route+' '+(me()==='dir'?'dir':'staff');
  if(state.route==='today'){$('#title').textContent=me()==='dir'?'Доброе утро':'Доброе утро, '+P(me()).name;$('#sub').textContent=`${WDF[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]} · план собран в 07:30`}
  else{$('#title').textContent=r.id==='assistant'?'Ассистент':r.t;$('#sub').textContent=SUBS[r.id]||''}
  $('#syncT').textContent=now();
