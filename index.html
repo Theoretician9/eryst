@@ -2018,7 +2018,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b
  if(a==='logUndo'){const l=agentLog[+b.dataset.arg];l.undone=!l.undone;renderToday();toast(l.undone?'Отменено: «'+l.t+'»':'Вернул как было')}
  if(a==='settings')toast('Настройки: права сотрудников, каналы, правила ассистента');
 });
-if(location.search.includes('dbg')){setInterval(()=>{let d=document.getElementById('dbgx');if(!d){d=document.createElement('div');d.id='dbgx';d.style.cssText='position:fixed;left:0;top:0;z-index:9999;background:#000;color:#0f0;font:12px monospace;padding:4px;max-width:100vw';document.body.appendChild(d)}const s=document.querySelector('.shell'),m=document.querySelector('main'),cs=getComputedStyle(s);const bc=getComputedStyle(document.body);d.textContent='vw'+innerWidth+' html'+document.documentElement.clientWidth+' body'+document.body.clientWidth+' bm['+bc.margin+'] bw'+bc.width+' bp['+bc.padding+'] sx'+scrollX+' bdisp'+bc.display+' sh'+s.getBoundingClientRect().width+' gtc['+cs.gridTemplateColumns+'] main'+Math.round(m.getBoundingClientRect().width)+' kids:'+[...s.children].map(c=>c.tagName+(c.id?'#'+c.id:'')+(c.className?'.'+String(c.className).split(' ')[0]:'')+':'+getComputedStyle(c).display).join(',')},1000)}
 
 /* ===================== start ===================== */
 document.documentElement.dataset.theme='dark';
