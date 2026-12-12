@@ -919,6 +919,69 @@ body.r-inbox .fab{display:none!important}
 span.mark[style*="var(--bg)"]{background:#fff!important;color:#21170f!important}
 html,body{width:100%!important;max-width:none!important;margin:0!important}
 
+/* ---------- проверка на телефонах 360–412: ничего не режется ---------- */
+.topbar .ttl{flex:1 1 auto}
+.topbar .sp{flex:0 1 0;min-width:0}
+@media (min-width:1024px){.topbar .ttl{flex:0 1 auto}.topbar .sp{flex:1 1 0}}
+.ap-note{line-height:1.4}
+/* карточка «несколько поручений»: текст на всю ширину, кнопки строкой ниже */
+.multi-i{flex-wrap:wrap;row-gap:8px}
+.multi-i>span:nth-child(2){flex:1 1 calc(100% - 34px)!important}
+.multi-i>span:nth-child(3){flex:1 0 100%;justify-content:flex-start!important;padding-left:26px}
+.multi-i>span:nth-child(3):empty{display:none}
+.msg.me{width:fit-content;max-width:min(560px,85%)!important;min-width:0;overflow-wrap:anywhere}
+.msg.bot{min-width:min(100%,260px)}
+.intent .fields{grid-template-columns:minmax(64px,max-content) minmax(0,1fr)}
+.intent .fields dd{min-width:0;overflow-wrap:anywhere}
+.intent .acts .btn{flex:0 1 auto}
+/* полный разговор: только переписка, подсказки и строка ввода */
+.asst{padding-top:0}
+.apanel.afull{padding:8px 20px 14px}
+.apanel.afull .msgs{padding:12px 0 6px}
+/* список диалогов */
+.conv-i{align-items:start}
+.conv-i .pv{display:block}
+.conv-i>span:nth-child(3){padding-left:4px}
+.conv-i .pill{white-space:nowrap}
+@media (max-width:599px){
+  .topbar{gap:8px}
+  .topbar h1{font-size:27px}
+  /* главная: подсказки переносятся, видны три */
+  .starters{flex-wrap:wrap;overflow:visible;margin:0;padding:8px 0 10px;gap:8px}
+  .starters button{height:auto;min-height:36px;padding:7px 13px;white-space:normal;text-align:left;line-height:1.25;max-width:100%}
+  .starters button:nth-child(n+4){display:none}
+  .ap-t small{white-space:normal;line-height:1.35}
+  .ap-h .selp{margin-left:0}
+  .decision{padding:14px}
+  .decision .acts{gap:8px}
+  .decision .acts .btn{flex:1 1 calc(50% - 4px);height:42px;font-size:14px;padding:0 10px}
+  .decision .acts .btn.p{flex-basis:100%}
+  .srcs{flex-wrap:wrap}
+  .apanel .msg{font-size:14.5px}
+  .apanel .msg.bot{padding:12px 14px}
+  /* полный разговор на телефоне: без рамки вокруг, больше воздуха */
+  body.r-assistant .asst{padding:0 12px 10px}
+  body.r-assistant .apanel.afull{background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;border-radius:0}
+  body.r-assistant .apanel.afull::before,body.r-assistant .apanel.afull::after{display:none}
+  body.r-assistant .apanel.afull .msgs{padding:6px 2px 10px;gap:14px}
+  body.r-assistant .msg.bot{background:rgba(36,28,22,.62);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+  body.r-assistant .starters{padding:4px 0 10px}
+  body.r-assistant .starters button{background:rgba(36,28,22,.55);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+  body.r-assistant .composer .box{background:rgba(36,28,22,.7);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+  body.r-assistant .ap-note{text-align:center;margin-top:8px}
+  .intent{padding:12px}
+  .multi-i{font-size:14px}
+  .multi-i .btn.sm{height:36px}
+  /* фильтры: переносятся в две строки, ничего не обрезано */
+  .toolbar>.chips,.ilist .chips{flex-wrap:wrap;overflow:visible;gap:6px}
+  .chipf{height:32px;padding:0 12px;font-size:13px}
+  .ilist .chips{padding:10px 12px 10px}
+  .conv-i{padding:12px 14px;gap:10px}
+  .conv-i .pv{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35;margin-top:2px}
+  body:not(.r-today):not(.r-assistant) .view>*:not(.asst){margin-bottom:12px}
+  .ilist{padding-bottom:12px}
+}
+
 </style>
 </head>
 <body>
@@ -1102,8 +1165,8 @@ let convs=[
   ['client','Да, добавьте фотографа 👍','08:52'],
   ['sys','Дарья добавила «Фотограф» в заявку']]},
  {id:'v7',ch:'sms',c:'unk',st:'agent',owner:null,out:1,unread:0,t:'вчера',msgs:[
-  ['agent','Здравствуйте! Вы звонили в «Эрист», все линии были заняты. Мы перезвоним сегодня. Если удобнее, напишите сюда, что вас интересует.','19:06'],
-  ['sys','Ассистент отправил SMS после пропущенного звонка']]},
+  ['agent','Здравствуйте! Это «Эрист», спасибо за звонок. Дарья пришлёт варианты джип-тура на выходные. Если удобнее, пишите сюда.','19:06'],
+  ['sys','Ассистент отправил SMS после звонка']]},
  {id:'v8',ch:'max',c:'gor',st:'agent',owner:'dasha',out:1,unread:0,t:'Пт',msgs:[
   ['sys','Рассылка по процессу «Рафтинг-группа»: памятка за 3 дня до сплава'],
   ['agent','Анна, напоминаем про сплав 18 июня. Что взять с собой: сменная одежда, обувь, которую не жалко намочить, полотенце. Сбор в 10:00. Вопросы можно задать здесь.','Пт 10:00',['Памятка: рафтинг']],
@@ -1118,14 +1181,14 @@ let lines=[
  {n:4,num:'Резерв',who:null,me:1},
 ];
 let calls=[
- {id:'k1',tm:'08:31',d:0,c:'pavel',num:'Туркомпания',line:'Линия 1 · Дарья',res:'ok',dur:'2:40',ivr:'Рафтинг',sum:'Семья 4 человека, рафтинг 22 июня, интересуются фотографом на сплаве.',tr:[['Робот','Здравствуйте, Эрист! Скажите или нажмите: 1 — сплавы, 2 — джип-туры, 3 — вертолёт, 4 — группы и мероприятия.'],['Клиент','Рафтинг.'],['Дарья','Добрый день, слушаю вас.'],['Клиент','Хотим на сплав 22-го, нас четверо. И чтобы фото были.'],['Дарья','Записала, пришлю подтверждение и варианты с фотографом.']],fields:{Даты:'22 июня',Состав:'4 человека',Интерес:'Фотограф'},sugg:[{t:'Заявка «Рафтинг 22 июня, 4 чел.»',done:1},{t:'Задача Дарье: подтверждение и фотограф',done:1}]},
- {id:'k2',tm:'07:12',d:0,c:'unk',num:'Туркомпания',line:'Робот · нерабочее время',res:'robot',dur:'0:48',ivr:'—',sum:'Спросил, можно ли арендовать баню без сплава. Имя не оставил.',tr:[['Робот','Здравствуйте, Эрист! Сейчас нерабочее время. Скажите, что вас интересует, и мы перезвоним.'],['Клиент','Баню у вас можно отдельно снять?'],['Робот','Записал вопрос. Менеджер перезвонит после 9 утра.']],fields:{Интерес:'Баня без сплава'},sugg:[{t:'Задача: перезвонить про баню'}]},
- {id:'k3',tm:'22:14',d:-1,c:'igor',num:'Туркомпания',line:'Робот · нерабочее время',res:'robot',dur:'1:36',ivr:'—',sum:'Рафтинг 20 июня на 6 человек, двое детей 12 и 14 лет. Хочет баню после сплава. Просит перезвонить до 11:00.',tr:[['Робот','Здравствуйте, Эрист! Сейчас нерабочее время, но я приму заявку.'],['Клиент','Рафтинг на 20-е, нас шесть, двое детей.'],['Робот','Сколько лет детям?'],['Клиент','Двенадцать и четырнадцать. И баню после, если есть.'],['Робот','Спасибо, Игорь. Менеджер перезвонит завтра до 11 утра.']],fields:{Даты:'20 июня',Состав:'6 чел., дети 12 и 14',Интерес:'Баня после сплава'},sugg:[{t:'Заявка «Рафтинг 20 июня, 6 чел.»',done:1},{t:'Задача Дарье: перезвонить до 11:00',done:1}]},
- {id:'k4',tm:'20:31',d:-1,c:'irina',num:'Туркомпания',line:'Робот · линии заняты',res:'vm',dur:'0:52',ivr:'Рафтинг',sum:'Была на рафтинге в 2025. Хочет повторить, но с ночёвкой. Ждёт звонка.',tr:[['Робот','Все менеджеры заняты. Оставьте имя и вопрос, мы перезвоним.'],['Клиент','Это Ирина, мы у вас в прошлом году были на сплаве. Хотим повторить, но с ночёвкой. Перезвоните.']],fields:{Интерес:'Сплав с ночёвкой',Клиент:'Повторный, 2025'},sugg:[{t:'Задача: перезвонить Ирине'}],missed:1},
- {id:'k5',tm:'18:52',d:-1,c:'unk',num:'Туркомпания',line:'Линии заняты · 2 попытки',res:'miss',dur:'—',ivr:'—',sum:'Звонил дважды, в 18:52 и 19:05. Сообщение не оставил.',tr:[],fields:{},sugg:[{t:'Задача: перезвонить'}],missed:1},
+ {id:'k1',tm:'08:31',d:0,c:'pavel',num:'Туркомпания',line:'Линия 1 · Дарья',res:'ok',dur:'2:40',ivr:'Рафтинг',sum:'Семья 4 человека, рафтинг 22 июня, интересуются фотографом на сплаве.',tr:[['Меню','Здравствуйте, Эрист! Скажите или нажмите: 1 — сплавы, 2 — джип-туры, 3 — вертолёт, 4 — группы и мероприятия.'],['Клиент','Рафтинг.'],['Дарья','Добрый день, слушаю вас.'],['Клиент','Хотим на сплав 22-го, нас четверо. И чтобы фото были.'],['Дарья','Записала, пришлю подтверждение и варианты с фотографом.']],fields:{Даты:'22 июня',Состав:'4 человека',Интерес:'Фотограф'},sugg:[{t:'Заявка «Рафтинг 22 июня, 4 чел.»',done:1},{t:'Задача Дарье: подтверждение и фотограф',done:1}]},
+ {id:'k2',tm:'07:12',d:0,c:'unk',num:'Туркомпания',line:'Ассистент · нерабочее время',res:'robot',dur:'0:48',ivr:'—',sum:'Спросил, можно ли арендовать баню без сплава. Имя не оставил.',tr:[['Ассистент','Здравствуйте, Эрист! Сейчас нерабочее время. Скажите, что вас интересует, и мы перезвоним.'],['Клиент','Баню у вас можно отдельно снять?'],['Ассистент','Записал вопрос. Менеджер перезвонит после 9 утра.']],fields:{Интерес:'Баня без сплава'},sugg:[{t:'Задача: перезвонить про баню'}]},
+ {id:'k3',tm:'22:14',d:-1,c:'igor',num:'Туркомпания',line:'Ассистент · нерабочее время',res:'robot',dur:'1:36',ivr:'—',sum:'Рафтинг 20 июня на 6 человек, двое детей 12 и 14 лет. Хочет баню после сплава. Просит перезвонить до 11:00.',tr:[['Ассистент','Здравствуйте, Эрист! Сейчас нерабочее время, но я приму заявку.'],['Клиент','Рафтинг на 20-е, нас шесть, двое детей.'],['Ассистент','Сколько лет детям?'],['Клиент','Двенадцать и четырнадцать. И баню после, если есть.'],['Ассистент','Спасибо, Игорь. Менеджер перезвонит завтра до 11 утра.']],fields:{Даты:'20 июня',Состав:'6 чел., дети 12 и 14',Интерес:'Баня после сплава'},sugg:[{t:'Заявка «Рафтинг 20 июня, 6 чел.»',done:1},{t:'Задача Дарье: перезвонить до 11:00',done:1}]},
+ {id:'k4',tm:'20:31',d:-1,c:'irina',num:'Туркомпания',line:'Ассистент · нерабочее время',res:'robot',dur:'1:24',ivr:'Рафтинг',sum:'Была на рафтинге в 2025. Хочет повторить с ночёвкой, в июле, вчетвером. Ассистент записал заявку, ждёт звонка менеджера до 11:00.',tr:[['Ассистент','Здравствуйте, Эрист! Сейчас нерабочее время, я приму заявку. Что вас интересует?'],['Клиент','Это Ирина, мы у вас в прошлом году были на сплаве. Хотим повторить, но с ночёвкой.'],['Ассистент','Записал: сплав с ночёвкой. На какие даты и сколько вас будет?'],['Клиент','В июле, нас четверо.'],['Ассистент','Спасибо, Ирина. Менеджер перезвонит вам до 11:00.']],fields:{Интерес:'Сплав с ночёвкой',Когда:'июль',Состав:'4 человека',Клиент:'Повторный, 2025'},sugg:[{t:'Задача: перезвонить Ирине'}],missed:1},
+ {id:'k5',tm:'18:52',d:-1,c:'unk',num:'Туркомпания',line:'Ассистент · линии заняты',res:'tr',dur:'1:10',ivr:'Джип-туры',sum:'Все линии были заняты. Ассистент выяснил, что нужен джип-тур на выходные для двоих, и перевёл звонок на Дарью.',tr:[['Ассистент','Здравствуйте, Эрист! Менеджеры сейчас на линии, я помогу. Что вас интересует?'],['Клиент','Джип-тур на выходные, нас двое.'],['Ассистент','Понял: джип-тур на выходные, два человека. Соединяю с Дарьей, она подберёт даты.'],['Дарья','Добрый вечер! Слушаю вас.']],fields:{Интерес:'Джип-тур на выходные',Состав:'2 человека'},sugg:[{t:'Заявка «Джип-тур на выходные, 2 чел.»',done:1}]},
  {id:'k6',tm:'18:05',d:-1,c:'andr',num:'DMC',line:'Линия 2 · Ольга',res:'ok',dur:'6:52',ivr:'DMC',sum:'Две пары из отеля хотят вертолёт к Белухе 19 или 20 июня. Нужен расчёт до среды.',tr:[['Ольга','Андрей, добрый день!'],['Андрей','У меня две пары, хотят вертолёт к Белухе, 19 или 20 июня.'],['Ольга','Посчитаю оба варианта, пришлю до среды.']],fields:{Даты:'19 или 20 июня',Состав:'2 пары',Срок:'расчёт до среды'},sugg:[{t:'Задача Ольге: расчёт вертолёта',done:1}]},
 ];
-const RES={ok:['ok','Принят'],robot:['ai','Принял робот'],vm:['warn','Сообщение'],miss:['bad','Пропущен']};
+const RES={ok:['ok','Принят'],robot:['ai','Принял ассистент'],tr:['info','Ассистент перевёл'],vm:['warn','Сообщение'],miss:['bad','Пропущен']};
 
 let decision={state:'open'};
 let schedule=[
@@ -1203,7 +1266,7 @@ function renderNav(){
  $('#meDot').className='status-dot'+(state.onLine?'':' off');$('#meStatus').textContent=state.onLine?'На линии':'Не на линии';
 }
 function go(r,opts={}){state.route=r;Object.assign(state,opts);render();$('#view').scrollTop=0;
- if(r==='calls'&&!state.incomingShown){state.incomingShown=true;setTimeout(incomingCall,4500)}}
+ }
 function render(){
  renderNav();
  const r=ROUTES.find(x=>x.id===state.route);
@@ -1234,7 +1297,7 @@ function renderToday(){if(me()!=='dir')return renderMyDay();
    <button class="btn s sm" data-act="refresh">${I('refresh','s')} Обновить</button></div>
   <div class="kpis">
    <button class="kpi" data-go="inbox"><b>7</b><span>Новых заявок</span></button>
-   <button class="kpi ${missed.length?'bad':''}" data-go="calls" data-calltab="missed"><b>${missed.length}</b><span>Не перезвонили</span></button>
+   <button class="kpi ${missed.length?'bad':''}" data-go="calls" data-calltab="missed"><b>${missed.length}</b><span>Перезвонить</span></button>
    <button class="kpi" data-go="tasks" data-tf="today"><b>${todayT.length}</b><span>Задач на сегодня</span></button>
    <button class="kpi ${over.length?'bad':''}" data-go="tasks" data-tf="over"><b>${over.length}</b><span>Просрочено</span></button>
   </div>
@@ -1244,17 +1307,17 @@ function renderToday(){if(me()!=='dir')return renderMyDay();
     <section class="card" aria-labelledby="attT">
      <div class="card-h"><h2 id="attT">Требует внимания</h2></div>
      <div class="list">
-      ${unassigned.map(c=>`<div class="row"><span class="ch call">ЗВ</span><div class="tx"><div class="t1">Вопрос про баню без сплава, нет ответственного</div><div class="t2">Звонок в 07:12 · принял робот · ${esc(contacts.unk.phone)}</div></div><div class="acts"><button class="btn s sm" data-assign-call="k2">Поручить Дарье</button></div></div>`).join('')}
-      ${missed.map(c=>`<div class="row"><span class="ch call">ЗВ</span><div class="tx"><div class="t1">${esc(contacts[c.c].name)}: ${c.res==='vm'?'оставила сообщение':'пропущенный, 2 попытки'}</div><div class="t2">${dayLabel(c.d)}, ${c.tm} · ${esc(c.sum)}</div></div><div class="acts"><button class="btn s sm" data-cb="${c.id}">Поручить Дарье</button></div></div>`).join('')}
+      ${unassigned.map(c=>`<div class="row"><span class="ch call">ЗВ</span><div class="tx"><div class="t1">Вопрос про баню без сплава, нет ответственного</div><div class="t2">Звонок в 07:12 · принял ассистент · ${esc(contacts.unk.phone)}</div></div><div class="acts"><button class="btn s sm" data-assign-call="k2">Поручить Дарье</button></div></div>`).join('')}
+      ${missed.map(c=>`<div class="row"><span class="ch call">ЗВ</span><div class="tx"><div class="t1">${esc(contacts[c.c].name)}: ассистент записал заявку, ждёт звонка</div><div class="t2">${dayLabel(c.d)}, ${c.tm} · ${esc(c.sum)}</div></div><div class="acts"><button class="btn s sm" data-cb="${c.id}">Поручить Дарье</button></div></div>`).join('')}
       ${over.map(t=>`<div class="row"><span class="av sm" style="background:${P(t.who).c}">${P(t.who).ini}</span><div class="tx"><div class="t1">${esc(t.t)}</div><div class="t2">${P(t.who).name} · <span class="due bad">срок был ${dayLabel(t.d).toLowerCase()}</span></div></div><div class="acts"><button class="btn g sm desk-only" data-open-task="${t.id}">Открыть</button><button class="btn s sm" data-remind="${t.id}">Напомнить</button></div></div>`).join('')}
-      ${!missed.length&&!over.length&&!unassigned.length?'<div class="empty"><b>Всё под контролем</b>Нет пропущенных, просрочек и заявок без ответственного.</div>':''}
+      ${!missed.length&&!over.length&&!unassigned.length?'<div class="empty"><b>Всё под контролем</b>Всем перезвонили, нет просрочек и заявок без ответственного.</div>':''}
      </div>
     </section>
     <section class="card" style="margin-top:16px" aria-labelledby="newT">
      <div class="card-h"><h2 id="newT">Новые заявки за ночь</h2><span class="sp"></span><button class="btn g sm" data-go="inbox">Все диалоги ${I('right','s')}</button></div>
      <div class="list">
       ${[
-       ['call','ЗВ','Игорь Назаров','Рафтинг 20 июня, 6 чел. · робот принял заявку в 22:14','dasha','data-open-call="k3"'],
+       ['call','ЗВ','Игорь Назаров','Рафтинг 20 июня, 6 чел. · ассистент принял звонок в 22:14','dasha','data-open-call="k3"'],
        ['max','MAX','Марина Ковалёва','Тур 5 дней с детьми, 5–10 июля · ассистент собрал состав и даты','olga','data-open-conv="v2"'],
        ['vk','ВК','ООО «Горизонт»','Подтвердили рафтинг 18 чел. · ждут счёт','marina','data-open-conv="v3"'],
        ['site','САЙТ','Алексей Пестов','Участок у леса · показ сегодня в 15:00','tanya','data-open-conv="v4"'],
@@ -1503,7 +1566,7 @@ function sendReply(){const ta=$('#replyIn');const v=ta.value.trim();if(!v)return
 /* ===================== CALLS ===================== */
 function renderCalls(){
  const tab=state.callTab;
- const list=calls.filter(c=>tab==='all'||(tab==='missed'&&c.missed)||(tab==='robot'&&(c.res==='robot'||c.res==='vm')));
+ const list=calls.filter(c=>tab==='all'||(tab==='missed'&&c.missed)||(tab==='robot'&&(c.res==='robot'||c.res==='tr')));
  const sel=calls.find(c=>c.id===state.callSel);
  $('#view').innerHTML=`<div class="split ${sel?'has-detail':''}"><div class="pane"><div class="pad" style="max-width:none">
   <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap"><h2 style="font-size:15px;font-weight:700">Линии</h2><span class="muted sm">Туркомпания 8 800 301-12-34 · DMC +7 3852 55-56-78</span><span style="flex:1"></span>
@@ -1511,9 +1574,9 @@ function renderCalls(){
    <button class="btn p sm" data-act="dial">${I('grid','s')} Позвонить</button></div>
   <div class="lines">${lines.map(l=>`<div class="line ${l.who?'busy':'free'} ${l.me&&state.activeCall?'me':''}"><div class="ln"><span class="d"></span>Линия ${l.n} · ${l.num}</div>${l.me&&state.activeCall?`<b>Вы · ${esc(contacts[state.activeCall.c].name)}</b><span class="muted sm">${state.activeCall.topic} · <span class="tm" data-timer>${fmt(state.activeCall.sec)}</span></span>`:l.who?`<b>${who(l.who)}</b><span class="muted sm">${esc(l.topic)} · <span class="tm">${fmt(l.sec)}</span></span>`:`<b>Свободна</b><span class="muted sm">${l.me?'резерв':'ожидает звонка'}</span>`}</div>`).join('')}</div>
   <div class="card" style="overflow:hidden">
-   <div class="toolbar" style="position:static;padding:10px 12px;background:none"><div class="chips">${[['all','Все'],['missed','Не перезвонили'],['robot','Принял робот']].map(([k,n])=>`<button class="chipf" aria-pressed="${tab===k}" data-ct="${k}">${n}${k==='missed'&&calls.filter(c=>c.missed).length?` <span class="badge bad">${calls.filter(c=>c.missed).length}</span>`:''}</button>`).join('')}</div></div>
+   <div class="toolbar" style="position:static;padding:10px 12px;background:none"><div class="chips">${[['all','Все'],['missed','Перезвонить'],['robot','Принял ассистент']].map(([k,n])=>`<button class="chipf" aria-pressed="${tab===k}" data-ct="${k}">${n}${k==='missed'&&calls.filter(c=>c.missed).length?` <span class="badge bad">${calls.filter(c=>c.missed).length}</span>`:''}</button>`).join('')}</div></div>
    <table class="ctable"><thead><tr><th>Кто</th><th>Номер и линия</th><th>Итог</th><th>Длит.</th><th>Когда</th></tr></thead><tbody>
-   ${list.map(c=>{const k=contacts[c.c];return `<tr data-open-call="${c.id}" aria-selected="${state.callSel===c.id}" tabindex="0"><td class="c-who"><span class="dir">${I(c.res==='miss'?'miss':'in','s')} ${esc(k.name)}</span></td><td class="c-line">${c.num} · ${esc(c.line)}</td><td class="c-res"><span class="pill ${RES[c.res][0]}">${RES[c.res][1]}</span>${c.missed?' <span class="pill bad">нет ответа</span>':''}</td><td class="c-dur muted">${c.dur}</td><td class="c-time">${c.d===0?'':dayLabel(c.d).toLowerCase()+', '}${c.tm}</td></tr>`}).join('')||`<tr><td colspan="5"><div class="empty"><b>Всем перезвонили</b>Пропущенных звонков нет.</div></td></tr>`}
+   ${list.map(c=>{const k=contacts[c.c];return `<tr data-open-call="${c.id}" aria-selected="${state.callSel===c.id}" tabindex="0"><td class="c-who"><span class="dir">${I(c.res==='robot'||c.res==='tr'?'bot':'in','s')} ${esc(k.name)}</span></td><td class="c-line">${c.num} · ${esc(c.line)}</td><td class="c-res"><span class="pill ${RES[c.res][0]}">${RES[c.res][1]}</span>${c.missed?' <span class="pill warn">перезвонить</span>':''}</td><td class="c-dur muted">${c.dur}</td><td class="c-time">${c.d===0?'':dayLabel(c.d).toLowerCase()+', '}${c.tm}</td></tr>`}).join('')||`<tr><td colspan="5"><div class="empty"><b>Всем перезвонили</b>Звонков, которые ждут перезвона, нет.</div></td></tr>`}
    </tbody></table></div>
  </div></div>${sel?callDetail(sel):''}</div>`;
  if(sel&&isPhone())$('#backBtn').hidden=false;
@@ -1562,12 +1625,12 @@ function hangup(){
  setTimeout(()=>{Object.assign(call,{sum:'Ирина хочет повторить сплав, на этот раз двухдневный с ночёвкой в кемпинге. 4 взрослых, 10–11 июля. Просит программу и цену до среды.',
   tr:[['Вы','Эрист, добрый день!'],['Ирина','Здравствуйте, я вчера оставляла сообщение. Хотим снова на сплав, но с ночёвкой.'],['Вы','Отлично. Сколько вас и на какие даты?'],['Ирина','Четверо взрослых, 10–11 июля.'],['Вы','Ольга соберёт программу и пришлёт до среды.']],
   fields:{Даты:'10–11 июля',Состав:'4 взрослых',Формат:'Сплав 2 дня с ночёвкой',Срок:'программа до среды'},
-  sugg:[{t:'Заявка «Сплав с ночёвкой, 10–11 июля, 4 чел.»'},{t:'Задача Ольге: программа и цена до среды'}]});render();toast('Разбор звонка готов. Пропущенный от Ирины закрыт.')},1600);
+  sugg:[{t:'Заявка «Сплав с ночёвкой, 10–11 июля, 4 чел.»'},{t:'Задача Ольге: программа и цена до среды'}]});render();toast('Разбор звонка готов, перезвон Ирине закрыт.')},1600);
 }
 
 /* ===================== ASSISTANT ===================== */
 function initAsst(){if(me()!=='dir'){const p=P(me()),mine=tasks.filter(t=>t.who===me()&&t.s!=='done'&&t.d<=0);asstMsgs=[{w:'bot',tm:'08:00',html:`<b>Доброе утро, ${p.name}!</b> На сегодня у вас ${mine.length} ${mine.length===1?'задача':'задач'}:<br>${mine.map(t=>`${t.d<0?'🔴':'•'} ${esc(t.t)}`).join('<br>')}<br><br>Скажите, если что-то не успеваете, я перенесу и предупрежу директора.`,cite:[['Мои задачи','tasks']]}];return}
- asstMsgs=[{w:'bot',tm:'07:30',html:`<b>Доброе утро!</b> Коротко по сегодня:<br>• 7 новых заявок, одна без ответственного<br>• 2 пропущенных звонка без ответа<br>• 3 просрочки: Ольга, Марина, Сергей<br>• 10:00 созвон по асфальту, 15:00 показ участка 14<br><br>Главное решение: вертолёт в КП для «Сибуглемет», бронь держат до 18:00.`,cite:[['Утренний план','today']]}]}
+ asstMsgs=[{w:'bot',tm:'07:30',html:`<b>Доброе утро!</b> Коротко по сегодня:<br>• 7 новых заявок, одна без ответственного<br>• 4 звонка принял ассистент, двоим нужно перезвонить<br>• 3 просрочки: Ольга, Марина, Сергей<br>• 10:00 созвон по асфальту, 15:00 показ участка 14<br><br>Главное решение: вертолёт в КП для «Сибуглемет», бронь держат до 18:00.`,cite:[['Утренний план','today']]}]}
 function renderAssistant(){
  $('#view').innerHTML=`<div class="asst">${me()==='dir'?`<div class="routines" aria-label="Регулярные поручения"><span class="faint xs" style="font-weight:700;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap">По расписанию</span>${routines.map(r=>`<span class="r">${I('clock','s')}<b>${esc(r.when)}</b> ${esc(r.what)}${r.st2?' <span class="faint">· этап 2</span>':''}</span>`).join('')}<button class="r" data-ask="Каждую пятницу присылай сводку по направлениям">${I('plus','s')} Добавить</button></div>`:''}
   <div class="msgs" id="aMsgs" aria-live="polite">${asstMsgs.map(m=>m.w==='me'?`<div class="msg me">${m.html}</div>`:`<div class="msg bot"><div class="who"><span class="ai-mark">${I('spark','s')} Ассистент</span><time>${m.tm||''}</time></div>${m.html}${m.cite?`<div class="cite">${m.cite.map(([n,g])=>`<button class="src" data-go="${g}">${I('link','s')} ${esc(n)}</button>`).join('')}</div>`:''}${m.intent?intentCard(m):''}${m.multi?multiCard(m):''}${m.routine?routineCard(m):''}${m.typing?'':`<div class="fb"><button aria-label="Полезно" data-fb>${I('up','s')}</button><button aria-label="Не полезно" data-fb style="transform:rotate(180deg)">${I('up','s')}</button></div>`}</div>`).join('')}</div>
@@ -1872,7 +1935,7 @@ mq.addEventListener('change',render);
 
 
 /* ===================== ВЕРСИЯ 2: агент в центре, стеклянный интерфейс ===================== */
-const SUBS={tasks:'Ассистент ставит задачи из звонков, чатов и голосом',inbox:'MAX, ВК, WhatsApp, Telegram и сайт в одной ленте',calls:'Линии, записи и разбор каждого звонка',team:'Люди и ИИ-сотрудники: кто чем занят прямо сейчас',flow:'Рейсы и развоз гостей из отелей',partners:'Отели и гостевые дома, которые отправляют гостей',assistant:'Вопросы и поручения текстом и голосом'};
+const SUBS={tasks:'Ассистент ставит задачи из звонков, чатов и голосом',inbox:'MAX, ВК, WhatsApp, Telegram и сайт в одной ленте',calls:'Ассистент принимает звонки ночью и при перегрузе',team:'Люди и ИИ-сотрудники: кто чем занят прямо сейчас',flow:'Рейсы и развоз гостей из отелей',partners:'Отели и гостевые дома, которые отправляют гостей',assistant:'Видит заявки, задачи, звонки и переписки'};
 let agentLog=[
  {tm:'08:40',ic:'clock',t:'Напомнил Сергею про смету на асфальт',s:'просрочена на 2 дня, поднял в ваш план',u:1},
  {tm:'08:34',ic:'phone',t:'Разобрал звонок Павла Суркова',s:'рафтинг 22 июня, 4 человека · предложил 2 задачи',u:0},
@@ -1915,28 +1978,27 @@ function decisionHtml(){
   :`<div class="decision done"><div class="decided"><span class="okc">${I('check','s')}</span><div style="flex:1"><b>${esc(decision.text)}</b><div class="muted sm">${esc(decision.sub)}</div></div><button class="btn g sm" data-act="undoDec">Отменить</button></div></div>`}
 
 function initAsst(){if(me()!=='dir'){const p=P(me()),mine=tasks.filter(t=>t.who===me()&&t.s!=='done'&&t.d<=0);asstMsgs=[{w:'bot',tm:'08:00',html:`<b>Доброе утро, ${p.name}!</b> На сегодня у вас ${mine.length} ${mine.length===1?'задача':mine.length<5?'задачи':'задач'}:<br>${mine.map(t=>`${t.d<0?'<span class="dotr"></span>':'•'} ${esc(t.t)}`).join('<br>')}<br><br>Скажите, если что-то не успеваете: перенесу и предупрежу директора.`,cite:[['Мои задачи','tasks']]}];return}
- asstMsgs=[{w:'bot',tm:'07:30',plan:1,html:`<b>Доброе утро!</b> За ночь пришло 7 заявок, 5 я уже разобрал и раздал. На вас одно решение и две мелочи:<ul class="plan"><li><b>2 пропущенных звонка</b> без ответа, предлагаю поручить Дарье</li><li><b>3 просрочки</b>: КП у Ольги, сверка у Марины, смета у Сергея</li><li>В 10:00 созвон по асфальту, в 15:00 показ участка 14</li></ul>`,cite:[['Утренний план','today'],['Задачи','tasks']]}]}
+ asstMsgs=[{w:'bot',tm:'07:30',plan:1,html:`<b>Доброе утро!</b> За ночь пришло 7 заявок, 5 я уже разобрал и раздал. На вас одно решение и две мелочи:<ul class="plan"><li><b>Я принял 4 звонка</b> вечером и ночью: 3 заявки записал, 1 перевёл на Дарью. Двоим нужно перезвонить до 11:00, предлагаю поручить Дарье</li><li><b>3 просрочки</b>: КП у Ольги, сверка у Марины, смета у Сергея</li><li>В 10:00 созвон по асфальту, в 15:00 показ участка 14</li></ul>`,cite:[['Утренний план','today'],['Задачи','tasks']]}]}
 
 function asstMsgsHtml(){return asstMsgs.map(m=>m.w==='me'?`<div class="msg me">${m.html}</div>`:`<div class="msg bot"><div class="who"><span class="ai-mark">${I('spark','s')} Ассистент</span><time>${m.tm||''}</time></div>${m.html}${m.plan?decisionHtml():''}${m.cite?`<div class="cite">${m.cite.map(([n,g])=>`<button class="src" data-go="${g}">${I('link','s')} ${esc(n)}</button>`).join('')}</div>`:''}${m.intent?intentCard(m):''}${m.multi?multiCard(m):''}${m.routine?routineCard(m):''}</div>`).join('')}
 function startersHtml(){return (me()==='dir'?[MULTI_Q,'Какое направление самое популярное?','Кто сегодня перегружен?','Каждую пятницу присылай сводку по направлениям','Что по группе от Андрея?']:['Что у меня горит?','Черновик ответа «Сибуглемет»','Перенеси сверку на завтра','Что писала Марина Ковалёва?']).map(s=>`<button data-ask="${esc(s)}">${s===MULTI_Q?I('mic','s')+' Три поручения одним голосовым':esc(s)}</button>`).join('')}
 function composerHtml(){return `<div class="composer"><div class="box" id="aBox"><textarea id="aIn" rows="1" placeholder="Спросите или поручите голосом или текстом" aria-label="Сообщение ассистенту"></textarea><button class="cmic" data-act="aMic" aria-label="Надиктовать голосом">${I('mic')}</button><button class="csend" data-act="aSend" aria-label="Отправить">${I('send','s')}</button></div></div>`}
 function bindComposer(){const m=$('#aMsgs');if(m){const l=m.lastElementChild;m.scrollTop=(l&&state.route==='today')?Math.max(0,l.offsetTop-8):m.scrollHeight}const ta=$('#aIn');if(!ta)return;ta.oninput=()=>{ta.style.height='auto';ta.style.height=Math.min(140,ta.scrollHeight)+'px'};ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();askAsst(ta.value)}}}
 function agentPanel(){
- const live=me()==='dir'?'На связи · ведёт 3 диалога с клиентами · 4 ИИ-сотрудника работают':'На связи · видит ваши задачи, диалоги и звонки';
+ const live=me()==='dir'?'На связи · ведёт 3 диалога, 4 ИИ-сотрудника в работе':'На связи · видит ваши задачи, диалоги и звонки';
  return `<section class="apanel" aria-label="Ассистент">
   <div class="ap-h"><span class="orb" aria-hidden="true"><i></i></span><div class="ap-t"><b>Ассистент Эриста</b><small><span class="live"></span>${live}</small></div><span class="sp"></span>${me()==='dir'?`<span class="selp desk-only">${I('clock','s')} План каждый день в 07:30</span>`:''}<button class="selp" data-go="assistant">Весь разговор ${I('right','s')}</button></div>
   <div class="msgs" id="aMsgs" aria-live="polite">${asstMsgsHtml()}</div>
   <div class="starters">${startersHtml()}</div>
   ${composerHtml()}
-  <p class="ap-note">Внутренние действия выполняю сразу и даю отменить. Сообщения клиентам и деньги только после вашего «да».</p>
+  <p class="ap-note">Клиентам пишу и трачу деньги только после вашего «да»</p>
  </section>`}
 
 function renderAssistant(){
  if(state.route==='today'){renderToday();return}
- $('#view').innerHTML=`<div class="asst">${me()==='dir'?`<div class="routines" aria-label="Регулярные поручения"><span class="rl">По расписанию</span>${routines.map(r=>`<span class="r">${I('clock','s')}<b>${esc(r.when)}</b> ${esc(r.what)}${r.st2?' <span class="faint">· этап 2</span>':''}</span>`).join('')}<button class="r" data-ask="Каждую пятницу присылай сводку по направлениям">${I('plus','s')} Добавить</button></div>`:''}
-  <div class="apanel afull"><div class="ap-h"><span class="orb" aria-hidden="true"><i></i></span><div class="ap-t"><b>Ассистент Эриста</b><small><span class="live"></span>Видит заявки, задачи, звонки и переписки</small></div></div>
+ $('#view').innerHTML=`<div class="asst"><div class="apanel afull">
   <div class="msgs" id="aMsgs" aria-live="polite">${asstMsgsHtml()}</div>
-  <div class="starters">${startersHtml()}</div>${composerHtml()}<p class="ap-note">Внутренние действия выполняю сразу и даю отменить. Сообщения клиентам и деньги только после вашего «да».</p></div></div>`;
+  <div class="starters">${startersHtml()}</div>${composerHtml()}<p class="ap-note">Клиентам пишу и трачу деньги только после вашего «да»</p></div></div>`;
  bindComposer();
 }
 function askAsst(q){q=(q||'').trim();if(!q)return;
@@ -1945,15 +2007,15 @@ function askAsst(q){q=(q||'').trim();if(!q)return;
 
 function attentionRows(){
  const over=tasks.filter(t=>t.s!=='done'&&t.d<0),missed=calls.filter(c=>c.missed),un=calls.filter(c=>c.id==='k2'&&!c.assigned);
- const rows=[...un.map(c=>`<div class="row"><span class="ic2 bad">${I('phone','s')}</span><div class="tx"><div class="t1">Баня без сплава: нет ответственного</div><div class="t2">звонок в 07:12, принял робот</div></div><div class="acts"><button class="btn s sm" data-assign-call="k2">Дарье</button></div></div>`),
-  ...missed.map(c=>`<div class="row"><span class="ic2 bad">${I('miss','s')}</span><div class="tx"><div class="t1">${esc(contacts[c.c].name)}</div><div class="t2">${c.res==='vm'?'оставила сообщение':'пропущенный, 2 попытки'} · ${c.tm}</div></div><div class="acts"><button class="btn s sm" data-cb="${c.id}">Дарье</button></div></div>`),
+ const rows=[...un.map(c=>`<div class="row"><span class="ic2 bad">${I('phone','s')}</span><div class="tx"><div class="t1">Баня без сплава: нет ответственного</div><div class="t2">07:12 · принял ассистент, перезвонить до 11:00</div></div><div class="acts"><button class="btn s sm" data-assign-call="k2">Дарье</button></div></div>`),
+  ...missed.map(c=>`<div class="row"><span class="ic2 bad">${I('phone','s')}</span><div class="tx"><div class="t1">${esc(contacts[c.c].name)}: перезвонить</div><div class="t2">${c.tm} · ассистент записал заявку</div></div><div class="acts"><button class="btn s sm" data-cb="${c.id}">Дарье</button></div></div>`),
   ...over.map(t=>`<div class="row"><span class="av sm" style="background:${P(t.who).c}">${P(t.who).ini}</span><div class="tx"><div class="t1">${esc(t.t)}</div><div class="t2">${P(t.who).name} · <span class="due bad">срок был ${dayLabel(t.d).toLowerCase()}</span></div></div><div class="acts"><button class="btn s sm" data-remind="${t.id}">Напомнить</button></div></div>`)];
- return {n:rows.length,html:rows.join('')||'<div class="empty"><b>Всё под контролем</b>Нет пропущенных и просрочек.</div>'}}
+ return {n:rows.length,html:rows.join('')||'<div class="empty"><b>Всё под контролем</b>Всем перезвонили, просрочек нет.</div>'}}
 
 function sideHtml(){
  return `<section class="gcard blue"><div class="gh"><span>Заявки за неделю</span><span class="sp"></span>${I('more','s')}</div><div class="big">49</div><div class="subl">21 собрал ассистент сам <span class="pill up">↗ 12%</span></div>${weekBars()}</section>
   <section class="gcard"><div class="gh">${I('layers','s')}<span>Что работает</span><span class="sp"></span><span class="pill up">всё в порядке</span></div><div class="stl">${STATUS.map(([i,n,s,k])=>`<div class="st"><span class="sd ${k}"></span><b>${n}</b><span>${s}</span></div>`).join('')}</div></section>
-  <section class="gcard dark"><div class="gh"><span>Звонки за июнь</span><span class="sp"></span><span class="selp sm">Все линии ${I('down','s')}</span></div><div class="big">412</div><div class="subl">18 сегодня, 4 принял робот <span class="pill up">↗ 9%</span></div>${lineChart()}</section>`}
+  <section class="gcard dark"><div class="gh"><span>Звонки за июнь</span><span class="sp"></span><span class="selp sm">Все линии ${I('down','s')}</span></div><div class="big">412</div><div class="subl">18 сегодня, 4 принял ассистент <span class="pill up">↗ 9%</span></div>${lineChart()}</section>`}
 function teamCard(){return `<section class="card"><div class="card-h"><h2>Команда сейчас</h2><span class="sp"></span><button class="selp sm" data-go="team">Все ${I('right','s')}</button></div><div class="tm">${people.filter(p=>p.id!=='dir').map(p=>{const n=tasks.filter(t=>t.who===p.id&&t.s!=='done'&&t.d<=0).length,o=tasks.filter(t=>t.who===p.id&&t.s!=='done'&&t.d<0).length;return `<button class="tmr" data-go="tasks" data-tf="${p.id}">${av(p.id)}<span class="tx"><b>${p.name}</b><small>${esc(STAFF[p.id]||'')}</small></span><span class="segm sm">${Array.from({length:10},(_,i)=>`<i style="${i<n*2?`background:${o&&i>=n*2-o*2?'#FF8A80':'#62E3C8'}`:''}"></i>`).join('')}</span><span class="n">${n}</span></button>`}).join('')}</div></section>`}
 
 function renderToday(){

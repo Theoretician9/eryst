@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>check</title>
 <style>body{margin:0;background:#222;color:#fff;font:12px sans-serif;display:flex;gap:12px;padding:8px;align-items:flex-start}iframe{border:0;display:block;background:#000}div b{display:block;margin-bottom:4px}</style>
-<script>
-const q=new URLSearchParams(location.search),r=q.get('r')||'today',ws=(q.get('w')||'360,390,412').split(','),h=q.get('h')||'800',v=q.get('v')||'1',x=q.get('x')||'';
-for(const w of ws){document.write(`<div><b>${w}px · ${r}</b><iframe width="${w}" height="${h}" src="index.html?v=${v}${x?'&'+x:''}#${r}"></iframe></div>`)}
+<body><script>
+const q=new URLSearchParams(location.search),r=q.get('r')||'today',ws=(q.get('w')||'360,390,412').split(','),h=q.get('h')||'800',v=q.get('v')||'1',x=q.get('x')||'',sy=q.get('sy')||'0';
+setTimeout(()=>{for(const w of ws){const d=document.createElement('div');d.innerHTML=`<b>${w}px · ${r}</b><iframe width="${w}" height="${h}" src="index.html?v=${v}${x?'&'+x:''}#${r}"></iframe>`;document.body.appendChild(d);if(+sy){const f=d.querySelector('iframe');f.onload=()=>{setTimeout(()=>{try{const vw=f.contentDocument.querySelector('#view');vw.scrollTop=+sy}catch(e){}},400)}}}},1500);
 </script>
