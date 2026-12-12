@@ -1064,6 +1064,10 @@ html,body{width:100%!important;max-width:none!important;margin:0!important}
   .inbox.show-card .ccard{display:grid}
 }
 @media (min-width:600px){.detail{padding-bottom:84px}}
+/* главный экран без верхней плашки: ассистент сразу сверху */
+body.r-today .topbar{display:none}
+body.r-today .pad.home{padding-top:24px}
+@media (max-width:599px){body.r-today .pad.home{padding-top:calc(12px + env(safe-area-inset-top))}}
 
 </style>
 </head>
