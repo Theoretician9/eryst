@@ -912,6 +912,11 @@ body.r-inbox .fab{display:none!important}
 .line .muted.sm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .toolbar .chipf[aria-pressed=true]{background:#fff;border-color:#fff;color:#21170f}
 @media (max-width:760px){.ctable tbody tr:hover td{background:transparent}.ctable tbody tr:hover{background:rgba(255,255,255,.06)}}
+.conv .composer{padding:10px 14px 12px;border-top:1px solid rgba(255,255,255,.1)}
+.conv .composer>.faint{padding:0 8px}
+.conv-h>div[style*="flex:1"]{min-width:120px!important}
+@media (min-width:761px) and (max-width:1500px){.conv-h .btn .desk-only{display:none}}
+span.mark[style*="var(--bg)"]{background:#fff!important;color:#21170f!important}
 
 </style>
 </head>
@@ -2012,6 +2017,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b
  if(a==='logUndo'){const l=agentLog[+b.dataset.arg];l.undone=!l.undone;renderToday();toast(l.undone?'Отменено: «'+l.t+'»':'Вернул как было')}
  if(a==='settings')toast('Настройки: права сотрудников, каналы, правила ассистента');
 });
+if(location.search.includes('dbg')){setInterval(()=>{let d=document.getElementById('dbgx');if(!d){d=document.createElement('div');d.id='dbgx';d.style.cssText='position:fixed;left:0;top:0;z-index:9999;background:#000;color:#0f0;font:12px monospace;padding:4px;max-width:100vw';document.body.appendChild(d)}const s=document.querySelector('.shell'),m=document.querySelector('main'),cs=getComputedStyle(s);d.textContent='vw'+innerWidth+' body'+document.body.clientWidth+' sh'+s.getBoundingClientRect().width+' gtc['+cs.gridTemplateColumns+'] main'+Math.round(m.getBoundingClientRect().width)+' kids:'+[...s.children].map(c=>c.tagName+(c.id?'#'+c.id:'')+(c.className?'.'+String(c.className).split(' ')[0]:'')+':'+getComputedStyle(c).display).join(',')},1000)}
 
 /* ===================== start ===================== */
 document.documentElement.dataset.theme='dark';
