@@ -1010,6 +1010,16 @@ html,body{width:100%!important;max-width:none!important;margin:0!important}
   .stop{grid-template-columns:42px 12px 1fr;font-size:13.5px;line-height:1.35}
   .stop b{font-size:13.5px}
 }
+@media (max-width:599px){
+  .ptable{display:block;width:100%}
+  .ptable thead{display:none}
+  .ptable tbody{display:block}
+  .ptable tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 10px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .ptable td{display:block;padding:0!important;border:0!important;min-width:0}
+  .ptable td.hide-m{display:none}
+  .ptable td .btn{padding:6px 12px;font-size:13px;white-space:nowrap}
+  .ptable td.n{white-space:nowrap}
+}
 
 </style>
 </head>
