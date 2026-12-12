@@ -1040,6 +1040,22 @@ html,body{width:100%!important;max-width:none!important;margin:0!important}
   .ctable td.c-line{grid-column:1 / -1}
   .ctable td.c-res{grid-column:1 / -1;grid-row:auto;text-align:left;margin-top:4px}
 }
+@media (min-width:600px){
+  .ctable td.c-time{white-space:nowrap}
+  .split.has-detail .lines{grid-template-columns:1fr 1fr}
+  .split.has-detail .line .muted.sm,.split.has-detail .line .ln{white-space:normal;overflow:visible;text-overflow:clip}
+  .split.has-detail .ctable thead{display:none}
+  .split.has-detail .ctable,.split.has-detail .ctable tbody{display:block;width:100%}
+  .split.has-detail .ctable tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .split.has-detail .ctable td{display:block;padding:0;border:0;min-width:0}
+  .split.has-detail .ctable td.c-who{grid-column:1;font-weight:650}
+  .split.has-detail .ctable td.c-time{grid-column:2;grid-row:1;text-align:right;color:var(--text-2);font-size:13px}
+  .split.has-detail .ctable td.c-line{grid-column:1 / -1;font-size:13px;color:var(--text-2)}
+  .split.has-detail .ctable td.c-res{grid-column:1 / -1;margin-top:4px}
+  .split.has-detail .ctable td.c-dur{display:none}
+}
+.split.has-detail .ctable tr[aria-selected=true]{background:rgba(110,168,255,.16)}
+.split.has-detail .ctable tr[aria-selected=true] td{background:none!important}
 
 </style>
 </head>
