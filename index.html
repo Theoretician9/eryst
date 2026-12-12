@@ -981,6 +981,11 @@ html,body{width:100%!important;max-width:none!important;margin:0!important}
   body:not(.r-today):not(.r-assistant) .view>*:not(.asst){margin-bottom:12px}
   .ilist{padding-bottom:12px}
 }
+@media (max-width:599px){
+  .decision .acts .btn{flex:1 1 calc(50% - 5px);min-width:0;white-space:normal;line-height:1.15;padding:0 8px;font-size:13.5px}
+  body.r-assistant .starters button:nth-child(n+3){display:none}
+  .ap-note{font-size:11.5px}
+}
 
 </style>
 </head>
@@ -1982,7 +1987,7 @@ function initAsst(){if(me()!=='dir'){const p=P(me()),mine=tasks.filter(t=>t.who=
 
 function asstMsgsHtml(){return asstMsgs.map(m=>m.w==='me'?`<div class="msg me">${m.html}</div>`:`<div class="msg bot"><div class="who"><span class="ai-mark">${I('spark','s')} Ассистент</span><time>${m.tm||''}</time></div>${m.html}${m.plan?decisionHtml():''}${m.cite?`<div class="cite">${m.cite.map(([n,g])=>`<button class="src" data-go="${g}">${I('link','s')} ${esc(n)}</button>`).join('')}</div>`:''}${m.intent?intentCard(m):''}${m.multi?multiCard(m):''}${m.routine?routineCard(m):''}</div>`).join('')}
 function startersHtml(){return (me()==='dir'?[MULTI_Q,'Какое направление самое популярное?','Кто сегодня перегружен?','Каждую пятницу присылай сводку по направлениям','Что по группе от Андрея?']:['Что у меня горит?','Черновик ответа «Сибуглемет»','Перенеси сверку на завтра','Что писала Марина Ковалёва?']).map(s=>`<button data-ask="${esc(s)}">${s===MULTI_Q?I('mic','s')+' Три поручения одним голосовым':esc(s)}</button>`).join('')}
-function composerHtml(){return `<div class="composer"><div class="box" id="aBox"><textarea id="aIn" rows="1" placeholder="Спросите или поручите голосом или текстом" aria-label="Сообщение ассистенту"></textarea><button class="cmic" data-act="aMic" aria-label="Надиктовать голосом">${I('mic')}</button><button class="csend" data-act="aSend" aria-label="Отправить">${I('send','s')}</button></div></div>`}
+function composerHtml(){return `<div class="composer"><div class="box" id="aBox"><textarea id="aIn" rows="1" placeholder="Спросите или поручите" aria-label="Сообщение ассистенту"></textarea><button class="cmic" data-act="aMic" aria-label="Надиктовать голосом">${I('mic')}</button><button class="csend" data-act="aSend" aria-label="Отправить">${I('send','s')}</button></div></div>`}
 function bindComposer(){const m=$('#aMsgs');if(m){const l=m.lastElementChild;m.scrollTop=(l&&state.route==='today')?Math.max(0,l.offsetTop-8):m.scrollHeight}const ta=$('#aIn');if(!ta)return;ta.oninput=()=>{ta.style.height='auto';ta.style.height=Math.min(140,ta.scrollHeight)+'px'};ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();askAsst(ta.value)}}}
 function agentPanel(){
  const live=me()==='dir'?'На связи · ведёт 3 диалога, 4 ИИ-сотрудника в работе':'На связи · видит ваши задачи, диалоги и звонки';
@@ -1991,14 +1996,14 @@ function agentPanel(){
   <div class="msgs" id="aMsgs" aria-live="polite">${asstMsgsHtml()}</div>
   <div class="starters">${startersHtml()}</div>
   ${composerHtml()}
-  <p class="ap-note">Клиентам пишу и трачу деньги только после вашего «да»</p>
+  <p class="ap-note">Клиентам пишу и трачу деньги только с вашего «да»</p>
  </section>`}
 
 function renderAssistant(){
  if(state.route==='today'){renderToday();return}
  $('#view').innerHTML=`<div class="asst"><div class="apanel afull">
   <div class="msgs" id="aMsgs" aria-live="polite">${asstMsgsHtml()}</div>
-  <div class="starters">${startersHtml()}</div>${composerHtml()}<p class="ap-note">Клиентам пишу и трачу деньги только после вашего «да»</p></div></div>`;
+  <div class="starters">${startersHtml()}</div>${composerHtml()}<p class="ap-note">Клиентам пишу и трачу деньги только с вашего «да»</p></div></div>`;
  bindComposer();
 }
 function askAsst(q){q=(q||'').trim();if(!q)return;
