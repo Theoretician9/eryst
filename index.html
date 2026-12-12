@@ -910,6 +910,8 @@ body.r-today.dir #side>*{flex:none}
 body.r-inbox .fab{display:none!important}
 .line .tm{white-space:nowrap;display:inline;padding:0}
 .line .muted.sm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.toolbar .chipf[aria-pressed=true]{background:#fff;border-color:#fff;color:#21170f}
+@media (max-width:760px){.ctable tbody tr:hover td{background:transparent}.ctable tbody tr:hover{background:rgba(255,255,255,.06)}}
 
 </style>
 </head>
@@ -1989,7 +1991,7 @@ function renderNav(){
 function openMore(btn){
  const r=btn.getBoundingClientRect();const m=document.createElement('div');m.className='menu';m.setAttribute('role','menu');
  m.innerHTML=`${ROUTES.filter(x=>!x.hide&&!['today','tasks','inbox'].includes(x.id)).map(x=>`${x.id==='team'?'<div class="gh">ИИ-офис</div>':''}<button role="menuitem" data-go="${x.id}">${I(x.i,'s')}<span><b>${x.t}</b>${x.st2?'<small>следующий этап</small>':''}</span></button>`).join('')}`;
- document.body.appendChild(m);const w=240;m.style.left=Math.max(8,innerWidth-w-12)+'px';m.style.top=Math.max(8,r.top-m.offsetHeight-10)+'px';
+ document.body.appendChild(m);const w=m.offsetWidth||260;m.style.left=Math.max(8,innerWidth-w-12)+'px';m.style.top=Math.max(8,r.top-m.offsetHeight-10)+'px';
  const close=e=>{if(!m.contains(e.target)||e.target.closest('button')){m.remove();document.removeEventListener('click',close,true)}};setTimeout(()=>document.addEventListener('click',close,true));m.querySelector('button').focus();
 }
 function renderFab(){const f=$('#fab');if(!f)return;
