@@ -1271,9 +1271,9 @@ const agentJobs=[
 ];
 const STAFF={olga:'На звонке, линия 2',dasha:'На звонке, линия 1',marina:'В работе',tanya:'Показ в 15:00',sergey:'На объекте'};
 let trips=[
- {id:'t1',tm:'09:00',what:'Сплав по Катуни, поточный · 1 500 ₽',car:'УАЗ «Буханка» · А 412 КМ',driver:'Сергей Степанович',cap:9,stops:[['09:05','Отель «Алтай Палас»',3,'Андрей, консьерж'],['09:20','«Катунь Резорт»',2,'номер 214'],['09:35','Гостевой дом «Ая»',4,'семья Ивановых']]},
- {id:'t2',tm:'09:10',what:'Сплав по Катуни, поточный · 1 500 ₽',car:'УАЗ «Буханка» · В 208 ОР',driver:'Николай',cap:9,stops:[['09:15','База в Чемале',5,'пришли сами, оплата на месте'],['09:40','«Катунь Резорт»',3,'номера 118 и 120']]},
- {id:'t3',tm:'11:00',what:'Конная прогулка, 2 часа · 2 500 ₽',car:'Газель · Т 731 АК',driver:'Айдар',cap:12,stops:[['10:30','Отель «Алтай Палас»',2,''],['10:45','Кемпинг «Ороктой»',4,'']]},
+ {id:'t1',tm:'09:00',what:'Сплав по Катуни, поточный · 1 500 ₽',car:'УАЗ «Буханка» · А 412 КМ',driver:'Сергей Степанович',cap:9,stops:[['09:05','Отель «Алтай Палас»',3,'Андрей, консьерж'],['09:20','«Катунь Резорт»',2,'номер 214'],['09:35','Гостевой дом «Ая»',4,'семья Ивановых']]},
+ {id:'t2',tm:'09:10',what:'Сплав по Катуни, поточный · 1 500 ₽',car:'УАЗ «Буханка» · В 208 ОР',driver:'Николай',cap:9,stops:[['09:15','База в Чемале',5,'пришли сами, оплата на месте'],['09:40','«Катунь Резорт»',3,'номера 118 и 120']]},
+ {id:'t3',tm:'11:00',what:'Конная прогулка, 2 часа · 2 500 ₽',car:'Газель · Т 731 АК',driver:'Айдар',cap:12,stops:[['10:30','Отель «Алтай Палас»',2,''],['10:45','Кемпинг «Ороктой»',4,'']]},
 ];
 let waiting=[
  {id:'w1',ch:'tg',from:'«Катунь Резорт»',t:'2 гостя на сплав завтра в 09:00',sub:'Telegram, 08:52'},
@@ -1767,7 +1767,7 @@ function renderFlow(){
   <div class="flow"><div>${trips.map(t=>{const n=t.stops.reduce((a,x)=>a+x[2],0);return `<section class="card trip" aria-label="Рейс ${t.tm}">
    <div class="card-h"><h2 style="font-size:14px">${t.tm} · ${esc(t.what)}</h2><span class="sp"></span><span class="pill ${n>=t.cap?'warn':'ok'}">${n} из ${t.cap}${n>=t.cap?' · мест нет':''}</span></div>
    <div class="meta">${I('bus','s')} ${esc(t.car)} · водитель <b style="color:var(--text)">${esc(t.driver)}</b></div>
-   <div class="stops">${t.stops.map(s=>`<div class="stop"><time>${s[0]}</time><span class="dot"></span><div><b style="font-weight:600">${esc(s[1])}</b> · ${s[2]} чел.${s[3]?`<div class="muted sm">${esc(s[3])}</div>`:''}</div></div>`).join('')}</div>
+   <div class="stops">${t.stops.map(s=>`<div class="stop"><time>${s[0]}</time><span class="dot"></span><div><b style="font-weight:600">${esc(s[1])}</b> · ${s[2]} чел.${s[3]?`<div class="muted sm">${esc(s[3])}</div>`:''}</div></div>`).join('')}</div>
    <div class="acts"><button class="btn p sm" data-x="tripSend" data-arg="${t.id}">${I('send','s')} Маршрут водителю</button><button class="btn s sm" data-x="tripRoute" data-arg="${t.id}">${I('spark','s')} Перестроить маршрут</button><button class="btn g sm" data-x="tripAdd" data-arg="${t.id}">${I('plus','s')} Гость</button></div>
   </section>`}).join('')}</div>
   <div style="display:grid;gap:16px">
